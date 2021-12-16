@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 The BLT submodule in this repository has a copy of Google Test that can be used to create unit tests out of regular C++ files. There can be multiple unit tests in a test file (which has a `.cpp` extension). To get started with Googletest, consult the [primer](https://google.github.io/googletest/primer.html).
 ## Requirements
 * CMake must be configured with `ENABLE_TESTS=ON`, which is the default for this project.
