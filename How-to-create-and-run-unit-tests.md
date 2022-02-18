@@ -12,6 +12,11 @@ The BLT submodule in this repository has a copy of Google Test that can be used 
 1. `blt_add_executable`: adds the file as a target for CMake to build. The `NAME` argument is the name of the target, the `SOURCE` argument is the name of the file, and `DEPENDS_ON` argument must include `gtest` along with any other necessary targets (`mpi`, `cuda`, library targets, etc).
 2. `blt_add_test`: adds the target to the `test` target so that it will be run during an invocation of `make test`. The target name is again provided to `NAME`, while the `COMMAND` target is what would be entered if the executable was run from the command line. This would include any command line arguments or I/O files. Optional arguments `NUM_MPI_TASKS` and `NUM_OMP_THREADS` specify the node- and thread-level parallelism respectively desired when run in the appropriate configuration. If the target name matches the executable name then `NAME` and `COMMAND` are the same.
 ## Running Tests
+* Configure command: `cmake -S <source_dir> -B <build_dir> [OPTIONS]...`
+- Omitting the `-S` flag makes CMake assume the source directory is the current directory
+- Options include toggling third-party libraries with the `-D ENABLE_*` format, where `*` can be `CUDA`, `HIP`, `MPI`, `HDF5`
+- To clean the build directory before reconfiguring, use the `--clean-first` flag
+* Build command: `cmake --build <build_dir> [--parallel]`
 * After configuring and building, `cd` into the build directory and run `make test` to run all tests in the project with a summary of passes and failures. Tests can be run individually for detailed output on failures: executables are in the `bin` subdirectory.
 * The `TEST_ARGS="..."` parameter can be appended to `make test` to alter which and how tests are performed as well as how their results are displayed. Examples are:
 - `-VV`: verbose test output
