@@ -17,6 +17,7 @@ The BLT submodule in this repository has a copy of Google Test that can be used 
 - Options include toggling third-party libraries with `-D ENABLE_*` flags, where `*` can be `CUDA`, `HIP`, `MPI`, `HDF5`, or `OPENMP`
 - To clean the build directory before reconfiguring, use the `--clean-first` flag
 * Build command: `cmake --build <build_dir> [--parallel]`
+- for a specific target, add `--target <target_name>` to the command
 * After configuring and building, `cd` into the build directory and run `make test` to run all tests in the project with a summary of passes and failures. Tests can be run individually for detailed output on failures: executables are in the `bin` subdirectory.
 * The `TEST_ARGS="..."` parameter can be appended to `make test` to alter which and how tests are performed as well as how their results are displayed. Examples are:
 - `-VV`: verbose test output
